@@ -22,6 +22,15 @@ Canal: @blacksunstudio777 no YouTube, TikTok (Zernio 6b354c8f769faebe01709fba) e
 - TikTok e Instagram: create_post no Zernio com a URL raw.githubusercontent.com do filme, externalId black-sun-777-NN, opcoes iguais ao post black-sun-777-01 (publico, comentarios ligados, dueto e costura desligados).
 - Banner e bio do YouTube: canal.txt "configurar". Comentarios: workflow comentarios.
 
-## Filmes
+## Ritmo e custo (aprovado por ele em 30/12/2026)
+- PLANO ECONOMICO: 1 filme por semana, SEXTA as 20:00, e 3 chamadas curtas por semana, DOMINGO, TERCA e QUINTA as 20:00. YouTube, TikTok e Instagram no mesmo horario (Brasilia).
+- Limite: cerca de 100 creditos vidIQ por filme e 500 por mes. No maximo 3 cenas geradas por filme (as que tem personagem, 4 a 6 s cada, 6 creditos por segundo em 768p). O resto: 3D (ferramentas/page.html) e filmagem real do Pexels (vidiq_find_broll, 1 credito por busca, no maximo 4).
+- Chamadas: ZERO credito. Cortes de 10 a 15 s dos filmes prontos, com frase nova na tela e pergunta no fim. Pastas videos/cNN. Cada uma diferente da outra.
+- Refazer cena: so depois de avisar o custo. Saldo do vidIQ abaixo de 1000: avisar antes de produzir.
+- Ele aprova duas vezes: a historia (antes de gastar) e o filme pronto. As chamadas ele aprova junto, por mensagem. Aprovacoes ate as 20h da vespera.
+
+## Situacao
 - 01 The Sun Didn't Rise: publicado em 30/12/2026 (YouTube rs1hbHTQjCk).
-- Ideias: 02 "7:77" (tudo congelado, so uma pessoa se move: e ele mesmo); 03 "Last Transmission" (o pedido de socorro e a voz dela, gravada amanha). Nenhuma aprovada para producao ainda.
+- c01: pronta, AGUARDANDO aprovacao, prevista para domingo 03/01/2027.
+- 02 "7:77": roteiro em videos/02/roteiro.md, AGUARDANDO aprovacao, previsto para sexta 08/01/2027.
+- Proximas ideias: "Last Transmission" (o pedido de socorro e a voz dela, gravada amanha).
