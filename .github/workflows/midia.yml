@@ -1,0 +1,18 @@
+name: midia
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [midia.txt]}
+permissions: {contents: write}
+concurrency: midia
+jobs:
+  midia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          NN=$(tr -cd 'a-z0-9' < midia.txt); cp "videos/$NN/filme.mp4" "black-sun-777-$NN.mp4"
+          gh release view filmes >/dev/null 2>&1 || gh release create filmes --title "Filmes" --notes "Arquivos do robo"
+          gh release upload filmes "black-sun-777-$NN.mp4" --clobber
+          echo "PRONTO: https://github.com/$GITHUB_REPOSITORY/releases/download/filmes/black-sun-777-$NN.mp4"
+        env: {GH_TOKEN: "${{ github.token }}"}
