@@ -14,7 +14,7 @@ Canal: @blacksunstudio777 no YouTube, TikTok (Zernio 6b354c8f769faebe01709fba) e
 
 ## Temporadas (aprovado por ele em 30/12/2026)
 - 7 episodios por temporada, um por sexta. Temporada 1, "The Eye", termina em 12/02/2027. Playlist no YouTube com o mesmo nome: publicar.txt "playlist NN" depois de cada filme.
-- O enredo completo e o final NAO ficam aqui, porque este repositorio e publico: estao na tarefa programada de segunda. Nunca escrever o final em arquivo, log ou texto publicado.
+- Enredo da temporada 1 APROVADO por ele em 30/12/2026. O enredo completo e o final NAO ficam aqui, porque este repositorio e publico: estao na tarefa programada de segunda. Nunca escrever o final em arquivo, log ou texto publicado.
 
 ## Regras do dono (King Bale)
 - Nada publicado sem ele aprovar o filme. Nenhuma compra sem ele autorizar. Dizer o custo antes de gastar.
