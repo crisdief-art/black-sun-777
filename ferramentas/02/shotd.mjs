@@ -1,0 +1,6 @@
+import p from 'puppeteer-core';import http from 'http';import fs from 'fs';
+const sv=http.createServer((q,r)=>{const f='.'+q.url.split('?')[0];if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':'text/html'});r.end(fs.readFileSync(f))}).listen(8123,'127.0.0.1');
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-proxy-server']});
+const g=await b.newPage();g.on('pageerror',e=>console.log(e.message));
+async function o(w,h,a){await g.setViewport({width:w,height:h});await g.goto(`http://127.0.0.1:8123/page.html?w=${w}&h=${h}&${a}`);await g.waitForFunction('window.ok',{timeout:60000})}
+await o(1000,1000,'r=0.36&stars=0');fs.mkdirSync('../bs2/sun',{recursive:true});for(let i=0;i<84;i++){await g.evaluate(i=>draw(9+i/24,1,10),i);await g.screenshot({path:'../bs2/sun/'+String(i).padStart(3,'0')+'.png'})}await b.close();sv.close();process.exit()

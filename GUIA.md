@@ -31,6 +31,7 @@ Canal: @blacksunstudio777 no YouTube, TikTok (Zernio 6b354c8f769faebe01709fba) e
 
 ## Situacao
 - 01 The Sun Didn't Rise: publicado em 30/12/2026 (YouTube rs1hbHTQjCk).
-- c01: pronta, AGUARDANDO aprovacao, prevista para domingo 03/01/2027.
-- 02 "7:77": roteiro em videos/02/roteiro.md, AGUARDANDO aprovacao, previsto para sexta 08/01/2027.
+- c01: APROVADA e agendada nas tres redes para domingo 03/01/2027 20:00 (YouTube Y01KO-uoOl8; Zernio externalId black-sun-777-c01).
+- 02 "7:77": roteiro aprovado e filme PRONTO em videos/02 (gastou 94 creditos vidIQ + 1 ElevenMusic). AGUARDANDO aprovacao do filme pronto para agendar na sexta 08/01/2027 20:00.
 - Proximas ideias: "Last Transmission" (o pedido de socorro e a voz dela, gravada amanha).
+- Filmagem do Pexels: creditar o autor na descricao. Montagem economica de exemplo: ferramentas/02 (relogio em codigo, rua real congelada, sol negro 3D no ceu).
