@@ -2,6 +2,7 @@
 'NN publico'          = envia videos/NN/filme.mp4 e publica na hora
 'NN AAAA-MM-DDTHH:MM' = envia e agenda a estreia (hora de Brasilia)
 'ver ID'              = mostra a situacao do video
+'descrever NN NN ...'  = troca titulo, descricao e tags dos videos ja enviados pelos de video.json
 TRAVAS: so no canal certo; nunca envia um filme que ja tem id ou cujo titulo ja esta no canal."""
 import datetime as dt, json, os
 from canal import certo
@@ -31,6 +32,14 @@ def ja_enviado(yt, canal, titulo):
 def main():
     o = open("publicar.txt").read().split(); yt, canal = entrar()
     if o[0] == "ver": ver(yt, canal, o[1]); return
+    if o[0] == "descrever":
+        for nn in o[1:]:
+            v = json.load(open(f"videos/{nn}/video.json")); i = yt.videos().list(part="snippet", id=v["id"]).execute()["items"][0]["snippet"]
+            if i["channelId"] != canal["id"]: raise SystemExit("Video de outro canal. Nada foi feito.")
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {"title": v["titulo"], "description": v["descricao"], "tags": v["tags"], "categoryId": i["categoryId"], "defaultLanguage": "en", "defaultAudioLanguage": "en"}}).execute()
+            d = yt.videos().list(part="snippet", id=v["id"]).execute()["items"][0]["snippet"]["description"]
+            print("DESCRICAO", nn, "ok" if "@blacksunstudio777" in d else "NAO MUDOU"); ver(yt, canal, v["id"])
+        return
     nn, modo = o[:2]; v = json.load(open(f"videos/{nn}/video.json"))
     if v.get("id") or ja_enviado(yt, canal, v["titulo"]): raise SystemExit("Este filme ja foi enviado. Nada foi feito.")
     st = {"privacyStatus": "public"}

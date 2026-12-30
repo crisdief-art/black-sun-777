@@ -29,6 +29,8 @@ Canal: @blacksunstudio777 no YouTube, TikTok (Zernio 6b354c8f769faebe01709fba) e
 - Refazer cena: so depois de avisar o custo. Saldo do vidIQ abaixo de 1000: avisar antes de produzir.
 - Ele aprova duas vezes: a historia (antes de gastar) e o filme pronto. As chamadas ele aprova junto, por mensagem. Aprovacoes ate as 20h da vespera.
 
+- Toda descricao leva os canais: no YouTube, o bloco "Follow BLACK SUN 777" com os tres links; no TikTok e Instagram, a linha "YouTube, TikTok and Instagram: @blacksunstudio777" antes das hashtags.
+
 ## Situacao
 - 01 The Sun Didn't Rise: publicado em 30/12/2026 (YouTube rs1hbHTQjCk).
 - c01: APROVADA e agendada nas tres redes para domingo 03/01/2027 20:00 (YouTube Y01KO-uoOl8; Zernio externalId black-sun-777-c01).
