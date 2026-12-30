@@ -1,0 +1,26 @@
+<html><body style="margin:0;background:#000;overflow:hidden"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h'),R=+q.get('r'),cy=+(q.get('cy')||0),cx=+(q.get('cx')||0),stars=+(q.get('stars')||1);
+const r=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true});r.setSize(W,H);document.body.appendChild(r.domElement);
+const s=new T.Scene(),c=new T.PerspectiveCamera(35,W/H,.1,100);c.position.z=10;
+const vh=2*10*Math.tan(35*Math.PI/360),rad=R*vh/2;
+const u={t:{value:0},R:{value:rad},k:{value:1}};
+const N=`float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.03+7.;a*=.5;}return v;}`;
+const cor=new T.Mesh(new T.PlaneGeometry(vh*W/H*2,vh*1.3),new T.ShaderMaterial({uniforms:u,transparent:true,vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`varying vec2 p;uniform float t,R,k;${N}
+void main(){float d=length(p)/R;vec2 a=normalize(p+1e-5);float x=max(d-1.,0.);
+float f=fb(a*3.2+vec2(t*.05,x*.5));float g=fb(a*11.+vec2(-t*.04,x*.35));
+float ray=pow(f,2.)*1.6+pow(g,3.)*1.3;
+float v=exp(-x*28.)*1.1+exp(-x*(4.6-3.*f))*ray*.85+exp(-x*1.7)*.09;
+float hot=exp(-pow(length(p/R-vec2(.72,.71))*3.6,2.));v+=hot*(exp(-x*10.)*1.5);
+v*=smoothstep(.97,1.005,d)*k;vec3 col=mix(vec3(.62,.67,.74),vec3(1.),clamp(v,0.,1.))*v;
+col+=(h(p*91.)-.5)/200.;gl_FragColor=vec4(pow(max(col,0.),vec3(.8)),1.);}`}));cor.position.y=cy*vh/2;s.add(cor);
+const m=new T.Mesh(new T.SphereGeometry(rad*.985,128,128),new T.MeshStandardMaterial({color:0x050506,roughness:.85,metalness:.4}));m.position.y=cy*vh/2;m.position.x=cor.position.x=cx*vh/2;m.scale.z=.5;s.add(m);
+const l=new T.DirectionalLight(0xc8d4e4,1.1);l.position.set(4,4,-2.2);s.add(l);
+if(stars){const g=new T.BufferGeometry(),a=[];let z=7;const rn=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<700;i++)a.push((rn()-.5)*30*Math.max(1,W/H),(rn()-.5)*24,-8-rn()*8);
+g.setAttribute('position',new T.Float32BufferAttribute(a,3));s.add(new T.Points(g,new T.PointsMaterial({color:0x9aa3ae,size:.035,transparent:true,opacity:.55})));}
+window.draw=(t,k,z)=>{u.t.value=t;u.k.value=k;c.position.z=z||10;r.render(s,c);};draw(3,1);window.ok=1;
+</script></body></html>
