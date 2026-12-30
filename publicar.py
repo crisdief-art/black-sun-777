@@ -3,9 +3,12 @@
 'NN AAAA-MM-DDTHH:MM' = envia e agenda a estreia (hora de Brasilia)
 'ver ID'              = mostra a situacao do video
 'descrever NN NN ...'  = troca titulo, descricao e tags dos videos ja enviados pelos de video.json
+'playlist NN NN ...'   = poe os videos ja enviados na playlist da temporada (cria se nao existir)
 TRAVAS: so no canal certo; nunca envia um filme que ja tem id ou cujo titulo ja esta no canal."""
 import datetime as dt, json, os
 from canal import certo
+
+TEMPORADA = ("Season 1: The Eye", "7 sci-fi horror microfilms. 7 strangers. One black sun.\n\nEvery story stands alone. Together, they answer one question: who is watching?\n\nReality is not what it seems.")
 
 def entrar():
     from google.oauth2.credentials import Credentials
@@ -32,6 +35,17 @@ def ja_enviado(yt, canal, titulo):
 def main():
     o = open("publicar.txt").read().split(); yt, canal = entrar()
     if o[0] == "ver": ver(yt, canal, o[1]); return
+    if o[0] == "playlist":
+        import time
+        ps = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])
+        p = next((x["id"] for x in ps if x["snippet"]["title"] == TEMPORADA[0]), None)
+        if not p:
+            p = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": TEMPORADA[0], "description": TEMPORADA[1], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]; time.sleep(8)
+        for nn in o[1:]:
+            vid = json.load(open(f"videos/{nn}/video.json"))["id"]
+            if yt.playlistItems().list(part="id", playlistId=p, videoId=vid).execute(num_retries=3).get("items"): print("PLAYLIST", nn, "ja estava"); continue
+            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": p, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute(num_retries=3); print("PLAYLIST", nn, "ok"); time.sleep(3)
+        print("PLAYLIST https://www.youtube.com/playlist?list=" + p); return
     if o[0] == "descrever":
         for nn in o[1:]:
             v = json.load(open(f"videos/{nn}/video.json")); i = yt.videos().list(part="snippet", id=v["id"]).execute()["items"][0]["snippet"]

@@ -6,6 +6,16 @@ Canal: @blacksunstudio777 no YouTube, TikTok (Zernio 6b354c8f769faebe01709fba) e
 - Fio condutor: o sol negro aparece em todo filme. Cada historia e completa, final surpreendente.
 - Cores: preto, cinza metalico, prata. Slogan: Reality is not what it seems.
 
+## Tom (exigencia dele em 30/12/2026)
+- NADA INFANTIL. Suspense psicologico adulto: culpa, luto, casamento, identidade, solidao. Atuacao contida, rostos reais, luz de cinema.
+- Nada de monstro, susto bobo, frase de efeito obvia, narrador explicando nem moral no fim. O que assusta e o que nao se explica.
+- Cada filme: uma pergunta nos 2 primeiros segundos, uma mentira que o publico percebe antes do personagem e um final que obriga a rever.
+- A palavra "again" aparece em todo filme a partir do 02: e a pista da temporada.
+
+## Temporadas (aprovado por ele em 30/12/2026)
+- 7 episodios por temporada, um por sexta. Temporada 1, "The Eye", termina em 12/02/2027. Playlist no YouTube com o mesmo nome: publicar.txt "playlist NN" depois de cada filme.
+- O enredo completo e o final NAO ficam aqui, porque este repositorio e publico: estao na tarefa programada de segunda. Nunca escrever o final em arquivo, log ou texto publicado.
+
 ## Regras do dono (King Bale)
 - Nada publicado sem ele aprovar o filme. Nenhuma compra sem ele autorizar. Dizer o custo antes de gastar.
 - Trilha no ElevenMusic, nunca Suno. Cenas em movimento, nunca fotos paradas. Eclipse final em 3D (Three.js).
