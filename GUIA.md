@@ -24,7 +24,13 @@ INSTAGRAM: em 30/12/2026 ele mandou tirar do Zernio para economizar. O perfil co
 
 ## Producao (filme de 30 s, custo do 01: 182 creditos vidIQ + 1 ElevenMusic)
 - Cenas: vidiq_generate_video, minimax-h3, 768p, draft false, 9:16, scenes, voiceover off_not_suited, captions off.
-- Vozes: vidiq_voiceover_generate com dialogue (Mara = Sarah EXAVITQu4vr4xnSDxMaL; senhor = Bill pqHfZKP75CvOlQylNhV4). Sem fala com boca visivel.
+- VOZES (padrao aprovado por ele em 30/12/2026, "teste D" do 7:77): suspense e horror com VOZ CHEIA, grave e tensa. NUNCA sussurro (ele recusou). Nada de voz acolhedora (nao usar mais Sarah, nem Bill sem tratamento).
+  - vidiq_voiceover_generate com dialogue, tags como [grave, tense, full voice], [deep, menacing, full voice], [deep, cold, threatening]. Homem = Adam pNInz6obpgDQGcFmaJgB; velho = Bill pqHfZKP75CvOlQylNhV4. Custa 3 a 4 creditos.
+  - Tratamento em ferramentas/02/voz.py (funcao make, versao D): tom mais grave por asetrate (homem 0.90, velho 0.84), eco curto e baixo. Nao usar rubberband, sopro nem copias atrasadas: soam como sussurro.
+  - Conferir com ferramentas/medir_voz.py: a parte "sonora" de cada fala deve ficar perto de 30% ou mais (sussurro da menos de 20%).
+  - Voz feminina ainda NAO escolhida: antes do filme 03 (Vera), mandar 2 testes curtos para ele aprovar.
+  - Sem fala com boca visivel. ferramentas/02/tirar_voz.py tira a voz antiga de um filme pronto, se houver o mp3 dela.
+- TikTok: arquivo proprio videos/NN/tiktok.mp4, sem o grave fundo (passa-altas 75 Hz) e um pouco mais baixo.
 - Montagem: ferramentas/ (eclipse page.html + shot.mjs, imagem build.py, som snd.sh). Legendas em ingles, musica mais baixa sob as vozes, final com logo.
 - Conferir sempre os quadros: relogios e textos na cena, cena clara demais, ordem da historia.
 
@@ -45,7 +51,8 @@ INSTAGRAM: em 30/12/2026 ele mandou tirar do Zernio para economizar. O perfil co
 ## Situacao
 - 01 The Sun Didn't Rise: publicado em 30/12/2026 (YouTube rs1hbHTQjCk).
 - c01: APROVADA e agendada no YouTube e no TikTok para domingo 03/01/2027 20:00 (YouTube Y01KO-uoOl8; Zernio externalId black-sun-777-c01).
-- 02 "7:77": APROVADO e agendado no YouTube e no TikTok para sexta 08/01/2027 20:00 (YouTube hdpBfjuGdEE; Zernio externalId black-sun-777-02). Gastou 94 creditos vidIQ + 1 ElevenMusic. Nao produzir outro filme para essa sexta.
+- 02 "7:77": APROVADO e agendado no YouTube e no TikTok para sexta 08/01/2027 20:00 (YouTube BiI-UM4GDbU, com as vozes novas; o hdpBfjuGdEE e a versao antiga, privada e sem agendamento: nunca publicar; Zernio externalId black-sun-777-02, usa videos/02/tiktok.mp4). Gastou 94 creditos vidIQ + 1 ElevenMusic. Nao produzir outro filme para essa sexta.
+- Chamadas cortadas do 7:77: usar o filme.mp4 atual, que ja tem as vozes novas.
 - FALTAM: chamadas de terca 05/01, quinta 07/01 e domingo 10/01; roteiro do filme 03 para sexta 15/01/2027.
 - Proximas ideias: "Last Transmission" (o pedido de socorro e a voz dela, gravada amanha).
 - Filmagem do Pexels: creditar o autor na descricao. Montagem economica de exemplo: ferramentas/02 (relogio em codigo, rua real congelada, sol negro 3D no ceu).
