@@ -1,6 +1,7 @@
 """publicar.txt diz o que fazer:
 'NN publico'          = envia videos/NN/filme.mp4 e publica na hora
 'NN AAAA-MM-DDTHH:MM' = envia e agenda a estreia (hora de Brasilia)
+'trocar NN AAAA-MM-DDTHH:MM' = envia a versao nova de um filme ainda NAO publicado, agenda e tira o agendamento da antiga (id_antigo)
 'ver ID'              = mostra a situacao do video
 'descrever NN NN ...'  = troca titulo, descricao e tags dos videos ja enviados pelos de video.json
 'playlist NN NN ...'   = poe os videos ja enviados na playlist da temporada (cria se nao existir)
@@ -54,8 +55,18 @@ def main():
             d = yt.videos().list(part="snippet", id=v["id"]).execute()["items"][0]["snippet"]["description"]
             print("DESCRICAO", nn, "ok" if "@blacksunstudio777" in d else "NAO MUDOU"); ver(yt, canal, v["id"])
         return
+    antigo = None
+    if o[0] == "trocar":
+        o = o[1:]; v = json.load(open(f"videos/{o[0]}/video.json"))
+        if len(o) != 2 or not v.get("id_antigo") or v.get("id") != v["id_antigo"]: raise SystemExit("Troca ja feita ou sem id_antigo. Nada foi feito.")
+        antigo = yt.videos().list(part="snippet,status", id=v["id_antigo"]).execute().get("items", [])
+        if not antigo or antigo[0]["snippet"]["channelId"] != canal["id"] or antigo[0]["status"]["privacyStatus"] != "private": raise SystemExit("O antigo nao esta privado neste canal. Nada foi feito.")
+        antigo = antigo[0]
+        if antigo["snippet"]["title"] != v["titulo"]: raise SystemExit("Troca ja feita. Nada foi feito.")
+        if o[1] == "publico": raise SystemExit("Troca so com horario. Nada foi feito.")
     nn, modo = o[:2]; v = json.load(open(f"videos/{nn}/video.json"))
-    if v.get("id") or ja_enviado(yt, canal, v["titulo"]): raise SystemExit("Este filme ja foi enviado. Nada foi feito.")
+    if antigo: pass
+    elif v.get("id") or ja_enviado(yt, canal, v["titulo"]): raise SystemExit("Este filme ja foi enviado. Nada foi feito.")
     st = {"privacyStatus": "public"}
     if modo != "publico":
         try: q = dt.datetime.fromisoformat(modo).replace(tzinfo=dt.timezone(dt.timedelta(hours=-3)))
@@ -68,5 +79,13 @@ def main():
     r = None
     while r is None: _, r = q.next_chunk(num_retries=8)
     print("ENVIADO:", r["id"], f"https://youtube.com/shorts/{r['id']}", flush=True); ver(yt, canal, r["id"])
+    if antigo:
+        a = antigo["id"]; sn = antigo["snippet"]
+        yt.videos().update(part="snippet,status", body={"id": a, "snippet": {"title": sn["title"][:80] + " (old version)", "description": sn["description"], "tags": sn.get("tags", []), "categoryId": sn["categoryId"]},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}).execute(num_retries=5)
+        ver(yt, canal, a)
+        for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+            if p["snippet"]["title"] != TEMPORADA[0]: continue
+            for i in yt.playlistItems().list(part="id", playlistId=p["id"], videoId=a).execute().get("items", []): yt.playlistItems().delete(id=i["id"]).execute(); print("ANTIGO fora da playlist")
 
 if __name__ == "__main__": main()
